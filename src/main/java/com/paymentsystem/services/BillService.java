@@ -28,6 +28,27 @@ public class BillService {
         }
         return null;
     }
+    public synchronized boolean payBill(long billId) {
+        if (billId <= 0) {
+            return false;
+        }
+        BillModel bill = this.getBillByBillId(billId);
+        if (bill == null) {
+            return false;
+        }
+        if (!bill.isValidDueDate()) {
+            return false;
+        }
+        if (bill.getStatus() != BillStatus.NOT_PAID) {
+            return false;
+        }
+        if (bill.getAmount() > this.customerModel.getBalance()) {
+            return false;
+        }
+        bill.setStatus(BillStatus.PAID);
+        this.customerModel.addBalance(-bill.getAmount());
+        return true;
+    }
     public boolean addBill(BillModel bill) {
         if (bill == null) {
             return false;

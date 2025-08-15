@@ -89,6 +89,17 @@ public class Main {
                             System.out.println("Invalid command: " + command + ". Please try again.");
                         }
                         break;
+                    case "PAY_BILL":
+                        if (parts.length == 2) {
+                            long billId = Long.parseLong(parts[1]);
+                            if (!billService.payBill(billId)) {
+                                System.out.println("Bill with ID " + billId + " failed to pay.");
+                                break;
+                            }
+                            System.out.println("Bill paid successfully.");
+                        } else {
+                            System.out.println("Invalid command: " + command + ". Please try again.");
+                        }
                     case "HELP":
                         printHelp();
                         break;

@@ -7,6 +7,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import com.paymentsystem.models.BillModel;
+import com.paymentsystem.models.BillStatus;
 import com.paymentsystem.models.CustomerModel;
 import com.paymentsystem.services.BillService;
 
@@ -58,6 +59,18 @@ public class BillServiceTest {
         assert bill.getAmount() == 200000;
         assert bill.getDueDateDDMMYYYY().equals("15/09/2025");
         assert bill.getProvider().equals("VIETTEL");
+    }
+
+    @Test
+    public void testPayBillSuccess() {
+        List<BillModel> bills = this.billService.getBills();
+        BillModel bill = bills.get(0);
+
+        assert this.billService.payBill(bill.getId());
+
+        bills = this.billService.getBills();
+        bill = bills.get(0);
+        assert bill.getStatus() == BillStatus.PAID;
     }
 
 }

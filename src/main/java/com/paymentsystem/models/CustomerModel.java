@@ -30,7 +30,7 @@ public class CustomerModel {
     public long getBalance() {
         return this.balance;
     }
-
+    
     public void addBalance(long amount) {
         this.balance += amount;
     }
@@ -42,6 +42,7 @@ public class CustomerModel {
     public void addBill(BillModel bill) {
         this.bills.add(bill);
     }
+
     public boolean removeBill(BillModel bill) {
         return this.bills.remove(bill);
     }
